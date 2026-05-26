@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Text Humanizer, AI Detector and Plagiarism Checker | Text Integrity Studio</title>
+    <meta name="description" content="Use Text Integrity Studio to humanize AI-written drafts, estimate AI-written text, and compare writing against pasted reference sources for originality checks.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="__SITE_URL__/">
+    <meta property="og:title" content="AI Text Humanizer, AI Detector and Plagiarism Checker">
+    <meta property="og:description" content="A writing utility for natural rewrites, AI text estimates, and source-based similarity checks.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="__SITE_URL__/">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Text Integrity Studio",
+        "applicationCategory": "WritingApplication",
+        "operatingSystem": "Web",
+        "url": "__SITE_URL__/",
+        "description": "A web-based writing utility for humanizing AI-style drafts, estimating AI-written text, and checking source similarity."
+      }
+    </script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span aria-hidden="true">i</span>
+      Private beta: upgraded humanizer model, AI detector, and source similarity checker are live.
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Text Integrity Studio home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <strong>Text Integrity Studio</strong>
+      </a>
+
+      <nav class="tabs" aria-label="Tools">
+        <button class="tab-button active" type="button" data-panel="humanizer">Humanizer</button>
+        <button class="tab-button" type="button" data-panel="detector">AI Detector</button>
+        <button class="tab-button" type="button" data-panel="plagiarism">Plagiarism</button>
+      </nav>
+
+      <nav class="site-links" aria-label="Site pages">
+        <a href="/articles/humanize-ai-text.html">Guide</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section class="hero">
+        <p class="eyebrow">AI writing utility</p>
+        <h1>Humanize AI text</h1>
+        <h2>Rewrite, detect, and check originality in one clean workspace.</h2>
+        <p>
+          Transform AI-generated drafts into clearer, natural writing, estimate whether text looks AI-written,
+          and compare content with pasted reference sources.
+        </p>
+      </section>
+
+      <section class="tool-panel active" id="humanizer" aria-labelledby="humanizerTitle">
+        <div class="mode-bar" role="group" aria-label="Humanizer tone">
+          <button class="segment active" type="button" data-tone="natural">Natural</button>
+          <button class="segment" type="button" data-tone="friendly">Friendly</button>
+          <button class="segment" type="button" data-tone="formal">Formal</button>
+          <span class="mode-spacer"></span>
+          <label class="range-control">
+            <span>Rewrite strength</span>
+            <input id="rewriteStrength" type="range" min="1" max="3" step="1" value="2">
+          </label>
+        </div>
+
+        <div class="editor-shell">
+          <div class="editor-grid">
+            <label class="editor-block">
+              <span>Paste your text here</span>
+              <textarea id="humanInput" placeholder="Paste AI-written or rough text here..."></textarea>
+            </label>
+            <label class="editor-block">
+              <span>Humanized draft will appear here</span>
+              <textarea id="humanOutput" placeholder="Your rewritten text will appear here..." readonly></textarea>
+            </label>
+          </div>
+
+          <div class="action-dock">
+            <div class="stats-strip" aria-label="Current document stats">
+              <span><strong id="wordCount">0</strong> words</span>
+              <span><strong id="readTime">0m</strong> read</span>
+            </div>
+            <div class="button-row">
+              <button class="primary-action" id="humanizeBtn" type="button">Humanize Text</button>
+              <button class="ghost-action" id="copyHumanizedBtn" type="button">Copy</button>
+              <button class="ghost-action" id="clearHumanizerBtn" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-band" aria-live="polite">
+          <strong id="humanScore">Ready</strong>
+          <span id="humanInsight">Paste text and send it to your own model backend.</span>
+        </div>
+      </section>
+
+      <section class="tool-panel" id="detector" aria-labelledby="detectorTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AI classifier</p>
+            <h2 id="detectorTitle">AI Text Detector</h2>
+          </div>
+          <button class="primary-action" id="detectBtn" type="button">Analyze Text</button>
+        </div>
+
+        <div class="detector-layout">
+          <label class="editor-block">
+            <span>Text to analyze</span>
+            <textarea id="detectInput" placeholder="Paste text here to estimate whether it reads as AI-written or human-written..."></textarea>
+          </label>
+          <div class="score-panel">
+            <span class="meter-label">AI probability</span>
+            <div class="meter" aria-hidden="true">
+              <div id="aiFill"></div>
+            </div>
+            <strong id="aiScore">0%</strong>
+            <p id="aiSummary">Paste at least 20 words, then analyze.</p>
+            <div class="matches-heading signal-heading">
+              <h3>Model Signals</h3>
+              <button class="ghost-action" id="clearDetectorBtn" type="button">Clear</button>
+            </div>
+            <div id="signalList" class="match-list" aria-live="polite">
+              <p class="empty-state">No signals yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tool-panel" id="plagiarism" aria-labelledby="plagiarismTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Similarity checker</p>
+            <h2 id="plagiarismTitle">Plagiarism Detector</h2>
+          </div>
+          <button class="primary-action" id="scanBtn" type="button">Scan Similarity</button>
+        </div>
+
+        <div class="editor-grid">
+          <label class="editor-block">
+            <span>Submitted text</span>
+            <textarea id="scanInput" placeholder="Paste the text you want to check..."></textarea>
+          </label>
+          <label class="editor-block">
+            <span>Reference sources</span>
+            <textarea id="sourceInput" placeholder="Paste reference articles, essays, or sources. Separate sources with a blank line."></textarea>
+          </label>
+        </div>
+
+        <div class="scan-layout">
+          <div class="score-panel">
+            <span class="meter-label">Similarity score</span>
+            <div class="meter" aria-hidden="true">
+              <div id="similarityFill"></div>
+            </div>
+            <strong id="similarityScore">0%</strong>
+            <p id="scanSummary">Add submitted text and sources, then scan.</p>
+          </div>
+          <div class="matches-panel">
+            <div class="matches-heading">
+              <h3>Matched Phrases</h3>
+              <button class="ghost-action" id="clearScannerBtn" type="button">Clear</button>
+            </div>
+            <div id="matchList" class="match-list" aria-live="polite">
+              <p class="empty-state">No matches yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-links">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

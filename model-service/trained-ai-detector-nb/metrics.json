@@ -1,0 +1,24 @@
+{
+  "scanned_rows": 21484,
+  "skipped_rows": 3,
+  "train_docs": {
+    "human": 3000,
+    "ai": 3000
+  },
+  "eval_docs": {
+    "human": 500,
+    "ai": 500
+  },
+  "vocab_size": 8757,
+  "accuracy": 0.893,
+  "per_label": {
+    "human": {
+      "accuracy": 0.84,
+      "total": 500
+    },
+    "ai": {
+      "accuracy": 0.946,
+      "total": 500
+    }
+  }
+}

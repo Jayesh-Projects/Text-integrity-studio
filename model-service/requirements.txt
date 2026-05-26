@@ -1,0 +1,9 @@
+accelerate
+datasets
+fastapi
+peft
+pydantic
+sentencepiece
+torch
+transformers
+uvicorn
